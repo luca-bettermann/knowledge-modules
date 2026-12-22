@@ -32,7 +32,7 @@ An agent reads the `AGENTS.md` of a module before it reads or writes anything th
 
 ## Self-contained
 
-A module works when it is cloned alone. No page, rule or check depends on where the module is mounted, or on a file outside it. A check that runs on a fresh clone of the module finds a link that leaves it.
+A module works when it is cloned alone. No page, rule or check depends on where the module is mounted, or on a file outside it. A check that runs on a fresh clone of the module finds a link that leaves it. The one exception is a root: its links into the mounts in its `modules.repos` resolve once those are mounted, so they are checked then.
 
 ## What the module decides
 

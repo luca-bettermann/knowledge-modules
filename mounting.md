@@ -21,11 +21,11 @@ Running them again changes nothing when nothing is new.
 
 A mount stays on the branch in the manifest, with no edits in it. A change to a module is made in a separate clone or worktree: see [Promotion](promotion.md).
 
-If a mount has commits of its own and its remote has moved on, the second command names it, reports `Not possible to fast-forward` and exits 1; the other mounts still update. Keep the commits on a branch, then return the mount to its remote:
+If a mount has commits of its own and its remote has moved on, the second command names it, reports `Not possible to fast-forward` and exits 1; the other mounts still update. Keep the commits on a branch, then return the mount to its remote (`<branch>` is the one in the manifest):
 
 ```sh
 git -C <root>/<module> branch <name>
-git -C <root>/<module> reset --keep origin/main
+git -C <root>/<module> reset --keep origin/<branch>
 ```
 
 `--keep` refuses when it would overwrite an uncommitted edit.
@@ -48,11 +48,12 @@ git -C <root>/<module> remote set-url origin <url>
 
 ## Remove a module
 
-1. Check that nothing in the mount exists only there. Both commands print nothing:
+1. Check that nothing in the mount exists only there. The first command finds edits and ignored files, the second unpublished commits (stashed and detached ones too); both print nothing. The third lists only the mount itself, no other worktree. Move anything they show to safety first.
 
    ```sh
-   git -C <root>/<module> status --porcelain
-   git -C <root>/<module> log --oneline --branches --not --remotes
+   git -C <root>/<module> status --porcelain --ignored
+   git -C <root>/<module> log --oneline --all --reflog --not --remotes
+   git -C <root>/<module> worktree list
    ```
 
 2. Replace or delete the links to it in your own pages.

@@ -22,7 +22,7 @@ This repository defines the format, and it is itself the first module you mount.
 
   Every rule for the module (voice, page names, frontmatter, checks) is in that file or linked from it.
 - An `index.md` at its root, from which every page can be reached.
-- Self-contained: a link resolves inside the module or goes to an external URL.
+- Self-contained: a link resolves inside the module or goes to an external URL. Only a root also links into the modules it mounts.
 - A change enters only through the flow its card names, once its owner accepts it.
 
 Everything else is the module's own choice: [what a module is](module.md) has the details.
