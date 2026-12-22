@@ -13,7 +13,7 @@ If `git status` lists the folder as untracked, its ignore line is missing. Add i
 ## What the two commands do
 
 - `vcs import --skip-existing` clones each listed module that is missing and fetches the ones that exist. It does not move their branches.
-- `vcs custom … merge --ff-only` moves every repository to what its remote branch had at the last fetch. The root is a repository itself, so `--nested` is needed: without it, vcs2l stops at the root, leaves the mounts behind and still exits 0. It covers every repository below the root, also one that is not in the manifest. Only the first command fetches, and only the mounts: pull the root itself as usual.
+- `vcs custom … merge --ff-only` moves every repository to what its remote branch had at the last fetch. The root is a repository itself, so `--nested` is needed: without it, vcs2l stops at the root, leaves the mounts behind and still exits 0. It covers every repository below the root, also one that is not in the manifest. Only the first command fetches, and only the mounts, so update the root itself before both (`git -C <root> pull --ff-only`): a module newly added to its manifest is otherwise mounted one run late.
 
 Running them again changes nothing when nothing is new.
 

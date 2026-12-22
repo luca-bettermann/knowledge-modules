@@ -38,7 +38,7 @@ A personal root is a module that mounts others as folders. It lists them in `mod
 }}
 ```
 
-Mount or update all of them, from anywhere:
+Mount or update all of them, from anywhere. Update the root itself first (`git -C <root> pull --ff-only`), so that a module newly added to its manifest is mounted in the same run:
 
 ```sh
 vcs import --skip-existing --input <root>/modules.repos <root>
