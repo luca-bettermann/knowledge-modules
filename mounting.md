@@ -51,7 +51,7 @@ git -C <root>/<module> remote set-url origin <url>
 1. Check that nothing in the mount exists only there. The first command finds edits and ignored files, the second unpublished commits (stashed and detached ones too); both print nothing. The third lists only the mount itself, no other worktree. Move anything they show to safety first.
 
    ```sh
-   git -C <root>/<module> status --porcelain --ignored
+   git -C <root>/<module> status --porcelain --ignored --untracked-files=all
    git -C <root>/<module> log --oneline --all --reflog --not --remotes
    git -C <root>/<module> worktree list
    ```
